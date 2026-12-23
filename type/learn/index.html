@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매믖 배우기</title>
+<meta name="claude:search" content="매믖 입력기를 단계별로 익히는 연습장입니다. 한자 자근을 여섯 개씩 배우고, 자근을 보고 자모를 맞히거나 한자를 첫 후보가 나올 때까지 쳐 보며, 거꾸로 코드를 보고 한자를 고르거나 음으로 쓰는 문제도 있습니다. 틀리면 왜 그 코드인지 설명이 나옵니다. 흰 바탕에 검은 글씨, 장식 없는 문서 같은 페이지이고 화면 두벌식 자판이 있습니다.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:15px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+#page{max-width:760px;padding:16px}
+h1{font-size:24px;line-height:1.3;margin:0}h2{font-size:18px;line-height:1.3;margin:16px 0 8px}p{margin:0 0 8px}
+.han{font-family:"Batang","AppleMyungjo","Noto Serif CJK KR","Noto Serif KR",serif;font-weight:normal}
+[data-m=j] .han{font-family:"Hiragino Mincho ProN","Yu Mincho","MS Mincho","Batang",serif}
+button,input{font:inherit;color:#000}
+button{cursor:pointer;background:#f2f2f2;border:1px solid #999;border-radius:2px;padding:6px 12px;min-height:40px;touch-action:manipulation}
+button[aria-pressed=true]{background:#ddd;border-color:#333;font-weight:bold}button:disabled{color:#888;cursor:default}
+input{border:1px solid #999;border-radius:0;background:#fff}
+:focus-visible{outline:2px solid #000;outline-offset:1px}
+.soft{color:#666}a{color:#00e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-m="k"><div id="page">
+<h1>매믖 배우기</h1>
+<p>매믖 입력기를 단계별로 익히는 연습장입니다. 자근을 여섯 개씩 배우고, 자근 맞히기와 글자 치기로 손에 익힙니다. 틀리면 왜 그 코드인지 바로 알려 줍니다.</p>
+<style>
+#seg{display:flex;gap:4px;margin:8px 0}#seg button{flex:1}
+#prog{font-size:14px}
+.les{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.les button{width:100%;display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:#fff}
+.les .han{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.les small{font-size:13px;color:#555;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rt{display:grid;gap:0}.rr{display:grid;grid-template-columns:4.5em 2.4em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #eee;align-items:start}
+.rr .g{font-size:24px;line-height:1.2}.rr .k{font-size:20px;line-height:1.4}.rr .soft{font-size:13px}
+.sg{display:flex;flex-wrap:wrap;gap:4px 18px}.sg div{white-space:nowrap}.sg b{font-weight:normal;color:#444}.sg .han{font-size:20px;margin-left:4px}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pr b{font-size:64px;line-height:1.1}.pr span{font-size:18px}
+.typed{font-size:28px;min-height:48px;border:1px solid #999;padding:2px 10px;margin:6px 0}
+.cand{display:flex;gap:4px;min-height:44px;font-size:12px;color:#555}.cand span{display:grid;justify-items:center;width:44px;border:1px solid #ccc}.cand b{font-size:22px;line-height:1.1;color:#000}.cand .ex{border:2px solid #000}
+.fb .ok,.fb .ng{font-weight:bold}.fb .ng{text-decoration:underline}.fb .why{font-weight:normal;margin-top:6px}.fb .why ol{margin:0;padding-left:20px}.fb .why li span{color:#666}.fb .why .han{color:#000;font-size:18px}
+#code{width:100%;height:40px;font-size:16px;padding:0 6px;margin:6px 0}
+#kb{display:grid;gap:4px}#kb div{display:flex;gap:3px;justify-content:center}
+#kb button{flex:0 1 64px;height:48px;padding:0;font-size:18px;font-weight:bold;background:#fff}
+#kb .wide{flex:1 1 auto}#kb .del{flex:0 1 100px;font-size:15px;font-weight:normal}#kb #sh{flex:0 0 82px;font-size:15px;font-weight:normal}
+.big{font-size:18px}
+.pr .code{font:bold 44px/1.2 inherit;letter-spacing:.04em}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.ch button{display:grid;justify-items:center;background:#fff;padding:6px 0}.ch b{font-size:40px;line-height:1.15}.ch small{color:#666}.ch .right{border:3px solid #000;color:#000}.ch .wrong{text-decoration:line-through}
+.fy{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.fy input{flex:1 1 12em;height:44px;font-size:18px;padding:0 8px}
+#sp{font-size:18px}
+details{border:1px solid #ccc;padding:6px 10px;margin:8px 0}summary{cursor:pointer;min-height:32px}.ru{margin:6px 0 0;padding-left:20px}.ru li{margin-bottom:4px}
+#kb #gv{flex:0 0 82px;font-size:15px;font-weight:normal}
+</style>
+<div id="seg" role="group" aria-label="목록"><button id="mk" aria-pressed="true">한국 교육용 1800자</button><button id="mj" aria-pressed="false">일본 상용 2136자</button></div>
+<p id="prog" class="soft"></p>
+<section id="view" aria-live="polite"><p>한자 자료를 불러오는 중입니다.</p></section>
+<hr style="border:0;border-top:1px solid #ccc;margin:24px 0">
+<p class="soft">진도는 이 브라우저에만 저장됩니다. <button id="reset">진도 지우기</button> <span id="rs" hidden>정말 지울까요? <button id="rsy">지우기</button></span></p>
+<p class="soft">입력 규칙과 자근표 전체, 자유롭게 쳐 보는 자판은 <a href="../">매믖 입력기</a>에 있습니다.</p>
+</div>
+<script>
+{
+const ROOTS=[["一","ㅡ","形","가로획 그대로","ㅡ","一㇀㇐",[["ㅡ","形","가로획 그대로"]],[],[]],
+["丨","ㅣ","形","세로획 그대로","ㅣ","丨亅𠄌㇑㇚",[["ㅣ","形","세로획 그대로"]],[],[]],
+["丿","ㅓ","形","왼쪽으로 뻗는 획","ㅓ","丿㇒",[["ㅓ","形","왼쪽으로 뻗는 획"]],[],[]],
+["丶","ㅏ","形","오른쪽으로 떨어지는 점·파임 (丶는 아래아)","ㅏ","丶乀㇏卜⺊",[["ㅏ","形","오른쪽으로 떨어지는 점·파임 (丶는 아래아)"]],[],[]],
+["冫","ㅑ","形","점이 둘","ㅏ","冫⺀",[["ㅑ","形","점이 둘"]],[],
+["ㅕ"]],
+["彳","ㅖ","形","두인변, 扌(ㅕ)와 가르려고 획 하나 더","ㅣ","彳",[["ㅕ","形","왼쪽 획 둘에 세로획"],
+["ㅖ","形","두인변, 扌(ㅕ)와 가르려고 획 하나 더"]],[],
+["ㅕ"]],
+["彡","ㅖ","形","삐침이 셋, ㅕ에 하나 더","ㅓ","彡",[["ㅕ","形","삐침이 겹침"],
+["ㅌ","義","터럭"],
+["ㅅ","音","삼"],
+["ㅖ","形","삐침이 셋, ㅕ에 하나 더"]],[["ㅌ","터","義"],
+["ㅅ","삼","音"]],
+["ㅕ"]],
+["亠","ㅗ","形","가로획 위에 꼭지","ㅡ","亠",[["ㅗ","形","가로획 위에 꼭지"]],[],[]],
+["艹","ㅐ","形","廿과 같은 꼴","ㅣ","艹卝",[["ㅛ","形","가로획 위로 싹 둘"],
+["ㅐ","形","廿과 같은 꼴"],
+["ㅂ","形","廿과 같은 꼴"]],[],
+["ㅛ","ㅂ"]],
+["丷","ㅑ","形","점이 둘","ㅓ","丷",[["ㅛ","形","위로 솟은 둘"],
+["ㅑ","形","점이 둘"]],[],
+["ㅛ","ㅅ"]],
+["丁","ㅜ","形","가로획 아래로 하나","ㅣ","丁丅",[["ㅜ","形","가로획 아래로 하나"]],[],[]],
+["儿","ㅠ","形","아래로 뻗은 두 다리","ㅜ","儿",[["ㅠ","形","아래로 뻗은 두 다리"]],[],
+["ㅅ"]],
+["廾","ㅠ","形","가로획 아래로 둘","ㅣ","廾丌",[["ㅠ","形","가로획 아래로 둘"]],[],[]],
+["几","ㅠ","形","두 다리 책상","ㅜ","几𠘨𠘧",[["ㅠ","形","두 다리 책상"],
+["ㄱ","音","궤"]],[["ㄱ","궤","音"]],[]],
+["廿","ㅐ","形","세로획 둘을 가로로 이음","ㅣ","廿卄卌丱",[["ㅐ","形","세로획 둘을 가로로 이음"],
+["ㅂ","形","세로획 둘을 가로획으로 이은 ㅂ"]],[],
+["ㅂ"]],
+["刂","ㅔ","形","세로획 둘","ㅣ","刂",[["ㅔ","形","세로획 둘"],
+["ㅋ","義","칼"]],[["ㅋ","칼","義"]],[]],
+["川","ㅔ","形","나란한 세로획","ㅣ","川巛𡿨巜𫶧",[["ㅔ","形","나란한 세로획"],
+["ㄴ","義","내"],
+["ㅊ","音","천"]],[["ㄴ","내","義"],
+["ㅊ","천","音"]],[]],
+["勹","ㄱ","形","ㄱ자로 꺾인 획","ㅜ","勹𠃌𠃍㇆㇇乛𠃜𠃛⺄㇉𠃋",[["ㄱ","形","ㄱ자로 꺾인 획"]],[],[]],
+["𠂊","ㄱ","形","삐침 달린 ㄱ","ㅜ","𠂊⺈𠂎",[["ㄱ","形","삐침 달린 ㄱ"]],[],[]],
+["冖","ㄱ","形","덮개","ㅜ","冖",[["ㄱ","形","덮개"],
+["ㅁ","音","멱"]],[["ㅁ","멱","音"]],[]],
+["宀","ㄱ","義","갓머리","ㅜ","宀",[["ㄱ","義","갓머리"],
+["ㅈ","義","집"],
+["ㅁ","音","면"]],[["ㄱ","갓","義"],
+["ㅈ","집","義"],
+["ㅁ","면","音"]],[]],
+["冂","ㅐ","形","두 기둥","ㅜ","冂⺆𠔿",[["ㄱ","形","ㄱ을 두른 틀"],
+["ㅁ","義","멀"],
+["ㅐ","形","두 기둥"]],[["ㅁ","멀","義"]],
+["ㄱ","ㅠ"]],
+["厂","ㅎ","音","한","ㅓ","厂𠂆",[["ㄱ","形","뒤집힌 ㄱ"],
+["ㅎ","音","한"],
+["ㅇ","義","언덕"]],[["ㅎ","한","音"],
+["ㅇ","언","義"]],
+["ㄱ"]],
+["广","ㅎ","形","厂에 점 하나","ㅓ","广",[["ㅇ","音","엄"],
+["ㅈ","義","집"],
+["ㄱ","形","꼭지 달린 ㄱ"],
+["ㅎ","形","厂에 점 하나"]],[["ㅇ","엄","音"],
+["ㅈ","집","義"]],
+["ㄱ"]],
+["乚","ㄴ","形","ㄴ자로 꺾인 획","ㅜ","乚𠃊㇄𠃑㇗㇟㇙𠃎",[["ㄴ","形","ㄴ자로 꺾인 획"]],[],[]],
+["匕","ㄴ","形","획 하나 걸친 ㄴ","ㅜ","匕𠤎",[["ㄴ","形","획 하나 걸친 ㄴ"],
+["ㅂ","音","비"]],[["ㅂ","비","音"]],[]],
+["辶","ㅊ","音","착","ㅏ","辶廴⻌",[["ㄴ","形","아래를 받치는 ㄴ"],
+["ㅊ","音","착"]],[["ㅊ","착","音"]],
+["ㄴ"]],
+["匚","ㄷ","形","ㄷ 그대로","ㅜ","匚匸",[["ㄷ","形","ㄷ 그대로"]],[],[]],
+["己","ㄹ","形","ㄹ 그대로","ㅜ","己已巳",[["ㄹ","形","ㄹ 그대로"]],[],[]],
+["弓","ㄹ","形","ㄹ과 같은 굴곡","ㅜ","弓",[["ㄹ","形","ㄹ과 같은 굴곡"],
+["ㄱ","音","궁"],
+["ㅎ","義","활"]],[["ㄱ","궁","音"],
+["ㅎ","활","義"]],[]],
+["乙","ㄹ","形","굽은 ㄹ","ㅜ","乙乁",[["ㄹ","形","굽은 ㄹ"],
+["ㅇ","音","을"]],[["ㅇ","을","音"]],[]],
+["口","ㅁ","形","ㅁ 그대로","ㅡ","口",[["ㅁ","形","ㅁ 그대로"]],[],[]],
+["囗","ㅁ","形","큰 ㅁ","ㅡ","囗",[["ㅁ","形","큰 ㅁ"],
+["ㅇ","形","빙 둘러싼 울타리"]],[],
+["ㅇ"]],
+["凵","ㅛ","形","바닥에 기둥 둘","ㅣ","凵",[["ㅂ","形","위가 트인 그릇"],
+["ㅛ","形","바닥에 기둥 둘"]],[],
+["ㅂ"]],
+["日","ㅂ","形","가운데 막힌 ㅂ","ㅡ","日曰",[["ㅂ","形","가운데 막힌 ㅂ"],
+["ㅇ","音","일"],
+["ㅎ","義","해"]],[["ㅇ","일","音"],
+["ㅎ","해","義"]],
+["ㅁ"]],
+["人","ㅅ","形","ㅅ 그대로","ㅏ","人亻入𠆢",[["ㅅ","形","ㅅ 그대로"]],[],[]],
+["八","ㅅ","形","벌어진 ㅅ","ㅏ","八",[["ㅅ","形","벌어진 ㅅ"],
+["ㅍ","音","팔"]],[["ㅍ","팔","音"]],[]],
+["𠂉","ㅈ","形","누운 ㅈ","ㅡ","𠂉",[["ㅅ","形","누운 사람"],
+["ㅈ","形","누운 ㅈ"]],[],
+["ㅅ"]],
+["厶","ㅅ","形","옛글자 ㅿ, 음도 사","ㅏ","厶",[["ㅅ","形","옛글자 ㅿ, 음도 사"],
+["ㅁ","義","마늘모"]],[["ㅁ","마","義"],
+["ㅅ","사","音"]],[]],
+["大","ㅊ","形","ㅊ처럼 벌린 사람","ㅏ","大",[["ㅈ","形","가로획 밑에 ㅅ"],
+["ㄷ","音","대"],
+["ㅋ","義","클"],
+["ㅊ","形","ㅊ처럼 벌린 사람"]],[["ㄷ","대","音"],
+["ㅋ","클","義"]],
+["ㅈ"]],
+["木","ㄴ","義","나무","ㅏ","木朩𣎳",[["ㅈ","形","ㅈ에 기둥"],
+["ㄴ","義","나무"],
+["ㅁ","音","목"]],[["ㄴ","나","義"],
+["ㅁ","목","音"]],
+["ㅈ"]],
+["示","ㅇ","形","衤와 같은 꼴","ㅏ","示礻",[["ㅊ","形","꼭지 달린 ㅈ"],
+["ㅂ","義","보일"],
+["ㅅ","音","시"],
+["ㅇ","形","衤와 같은 꼴"]],[["ㅂ","보","義"],
+["ㅅ","시","音"]],
+["ㅊ"]],
+["衣","ㅇ","義","옷","ㅏ","衣衤𧘇",[["ㅊ","形","꼭지 달린 ㅈ"],
+["ㅇ","義","옷"],
+["ㅂ","形","礻와 같은 꼴"]],[["ㅇ","옷","義"]],
+["ㅊ","ㅂ"]],
+["彐","ㅋ","形","ㅋ 그대로","ㅡ","彐コヨ⺕彑ユ",[["ㅋ","形","ㅋ 그대로"]],[],[]],
+["刀","ㄲ","形","召를 끔으로 읽듯 ㄲ 꼴","ㅓ","刀",[["ㅋ","義","칼"],
+["ㄷ","音","도"],
+["ㄲ","形","召를 끔으로 읽듯 ㄲ 꼴"]],[["ㅋ","칼","義"],
+["ㄷ","도","音"]],
+["ㄱ"]],
+["土","ㅌ","音","토, 세로로 꿴 ㅌ","ㅡ","土士",[["ㅌ","音","토, 세로로 꿴 ㅌ"]],[["ㅌ","토","音"]],
+["ㅗ"]],
+["王","ㅌ","形","가로획 셋","ㅡ","王玉",[["ㅌ","形","가로획 셋"],
+["ㅇ","音","왕"]],[["ㅇ","왕","音"]],[]],
+["龶","ㅌ","形","가로획 셋","ㅡ","龶丰𠀎三",[["ㅌ","形","가로획 셋"]],[],[]],
+["皿","ㅍ","形","ㅍ 그대로","ㅡ","皿罒",[["ㅍ","形","ㅍ 그대로"]],[],[]],
+["业","ㅛ","形","위로 솟은 둘","ㅡ","业亚亞亜",[["ㅍ","形","바닥 있는 ㅍ"],
+["ㅛ","形","위로 솟은 둘"]],[],
+["ㅍ","ㅠ"]],
+["覀","ㅍ","形","뚜껑 아래 ㅍ","ㅡ","覀西襾",[["ㅍ","形","뚜껑 아래 ㅍ"],
+["ㅅ","音","서"]],[["ㅅ","서","音"]],[]],
+["言","ㅎ","形","꼭지, 가로획, 그리고 동그라미","ㅡ","言訁",[["ㅎ","形","꼭지, 가로획, 그리고 동그라미"],
+["ㅇ","音","언"],
+["ㅁ","義","말씀"]],[["ㅇ","언","音"],
+["ㅁ","말","義"]],[]],
+["十","ㅗ","形","가로와 세로가 만남","ㅣ","十",[["ㅅ","音","십"],
+["ㅇ","義","열"],
+["ㅗ","形","가로와 세로가 만남"]],[["ㅅ","십","音"],
+["ㅇ","열","義"]],
+["ㅜ"]],
+["月","ㅐ","形","두 기둥 사이 가로획","ㅡ","月⺼⺝",[["ㅐ","形","두 기둥 사이 가로획"],
+["ㄷ","義","달"],
+["ㅇ","音","월"]],[["ㄷ","달","義"],
+["ㅇ","월","音"]],
+["ㅒ"]],
+["目","ㅒ","形","기둥 둘 사이에 가로획 둘","ㅡ","目",[["ㅁ","音","목"],
+["ㄴ","義","눈"],
+["ㅍ","形","세워 놓은 ㅍ"],
+["ㅒ","形","기둥 둘 사이에 가로획 둘"]],[["ㅁ","목","音"],
+["ㄴ","눈","義"]],
+["ㅍ","ㅐ"]],
+["田","ㅈ","音","전","ㅡ","田",[["ㅂ","義","밭"],
+["ㅈ","音","전"],
+["ㅁ","形","속이 찬 ㅁ"]],[["ㅂ","밭","義"],
+["ㅈ","전","音"]],
+["ㅁ"]],
+["貝","ㅒㅅ","形","目(ㅒ) 아래 八(ㅅ), 두 타","ㅏ","貝",[["ㅍ","形","윗부분 目이 ㅍ, 음도 패"],
+["ㅈ","義","조개"],
+["ㅒㅅ","形","目(ㅒ) 아래 八(ㅅ), 두 타"]],[["ㅈ","조","義"],
+["ㅍ","패","音"]],
+["ㅍ"]],
+["頁","ㅁ","義","머리","ㅏ","頁",[["ㅎ","音","혈"],
+["ㅁ","義","머리"]],[["ㅎ","혈","音"],
+["ㅁ","머","義"]],[]],
+["水","ㅁ","義","물","ㅏ","水氵氺𣱱",[["ㅁ","義","물"],
+["ㅅ","音","수"]],[["ㅁ","물","義"],
+["ㅅ","수","音"]],[]],
+["火","ㅎ","音","화","ㅏ","火灬",[["ㅂ","義","불"],
+["ㅎ","音","화"]],[["ㅂ","불","義"],
+["ㅎ","화","音"]],[]],
+["忄","ㅣ","形","세로획 양옆에 점","ㅣ","忄",[["ㅣ","形","세로획 양옆에 점"],
+["ㅅ","音","심"]],[["ㅅ","심","音"]],
+["ㅅ"]],
+["心","ㅅ","音","심","ㅏ","心㣺",[["ㅅ","音","심"],
+["ㅁ","義","마음"]],[["ㅅ","심","音"],
+["ㅁ","마","義"]],[]],
+["手","ㅕ","形","扌는 왼쪽 획 둘에 세로획","ㅣ","手扌龵",[["ㅕ","形","扌는 왼쪽 획 둘에 세로획"],
+["ㅅ","義","손"]],[["ㅅ","손","義"]],
+["ㅑ"]],
+["又","ㅈ","形","ㅈ과 닮은 ス꼴","ㅏ","又",[["ㅈ","形","ㅈ과 닮은 ス꼴"],
+["ㅇ","音","우"]],[["ㅇ","우","音"]],[]],
+["夂","ㅈ","形","ㅈ을 닮은 꼴","ㅏ","夂攵夊",[["ㅂ","音","복"],
+["ㅊ","音","치"],
+["ㄷ","義","뒤져올·등글월"],
+["ㅈ","形","ㅈ을 닮은 꼴"]],[["ㅂ","복","音"],
+["ㅊ","치","音"],
+["ㄷ","뒤","義"]],[]],
+["女","ㄴ","音","녀","ㅡ","女",[["ㄴ","音","녀"],
+["ㄱ","義","계집"]],[["ㄴ","녀","音"],
+["ㄱ","계","義"]],[]],
+["子","ㅈ","音","자","ㅡ","子孑",[["ㅈ","音","자"],
+["ㅇ","義","아들"]],[["ㅈ","자","音"],
+["ㅇ","아","義"]],[]],
+["小","ㅛ","形","위로 솟은 획들","ㅏ","小⺌𭕄⺍",[["ㅈ","義","작을"],
+["ㅅ","音","소"],
+["ㅛ","形","위로 솟은 획들"]],[["ㅈ","작","義"],
+["ㅅ","소","音"]],[]],
+["爫","ㅈ","音","조","ㅏ","爫爪",[["ㅈ","音","조"],
+["ㅅ","義","손톱"]],[["ㅈ","조","音"],
+["ㅅ","손","義"]],[]],
+["寸","ㅊ","音","촌","ㅏ","寸",[["ㅊ","音","촌"],
+["ㅁ","義","마디"]],[["ㅊ","촌","音"],
+["ㅁ","마","義"]],[]],
+["糸","ㅅㅅ","形","꼬인 실, ㅅ을 두 번","ㅏ","糸糹",[["ㅅ","義","실, 음도 사"],
+["ㅛ","形","아랫부분 小가 ㅛ"],
+["ㄹ","形","윗부분 幺의 꼬임이 ㄹ"],
+["ㅆ","形","ㅅ에 몰려서 시프트 자리로"],
+["ㅅㅅ","形","꼬인 실, ㅅ을 두 번"]],[["ㅅ","실","義"]],
+["ㅛ","ㄹ","ㅆ"]],
+["幺","ㅅ","形","厶를 겹친 꼴","ㅏ","幺",[["ㅇ","音","요"],
+["ㅈ","義","작을"],
+["ㅅ","形","厶를 겹친 꼴"]],[["ㅇ","요","音"],
+["ㅈ","작","義"]],[]],
+["立","ㅍ","形","꼭지 달린 ㅍ","ㅡ","立",[["ㄹ","音","립"],
+["ㅅ","義","설"],
+["ㅛ","形","위로 솟은 둘"],
+["ㅍ","形","꼭지 달린 ㅍ"]],[["ㄹ","립","音"],
+["ㅅ","설","義"]],
+["ㅛ"]],
+["巾","ㅜ","形","아래로 뻗은 기둥","ㅣ","巾",[["ㅜ","形","아래로 뻗은 기둥"],
+["ㄱ","音","건"],
+["ㅅ","義","수건"]],[["ㄱ","건","音"],
+["ㅅ","수","義"]],[]],
+["山","ㅛ","形","바닥 위로 솟은 기둥들","ㅣ","山屮",[["ㅛ","形","바닥 위로 솟은 기둥들"],
+["ㅅ","音","산"],
+["ㅂ","形","기둥 선 ㅂ"]],[["ㅅ","산","音"]],
+["ㅂ"]],
+["工","ㅗ","形","바닥에 선 기둥","ㅡ","工",[["ㅗ","形","바닥에 선 기둥"],
+["ㄱ","音","공"],
+["ㅈ","義","장인"]],[["ㄱ","공","音"],
+["ㅈ","장","義"]],
+["ㅜ"]],
+["力","ㄱ","形","ㄱ에 빗금","ㅓ","力",[["ㄱ","形","ㄱ에 빗금"],
+["ㄹ","音","력"],
+["ㅎ","義","힘"]],[["ㄹ","력","音"],
+["ㅎ","힘","義"]],
+["ㄲ"]],
+["尸","ㅍ","形","깃발 모양","ㅓ","尸",[["ㅅ","音","시"],
+["ㅍ","形","깃발 모양"],
+["ㅈ","義","주검"]],[["ㅅ","시","音"],
+["ㅈ","주","義"]],[]],
+["阝","ㅑ","形","세로획 오른쪽에 볼록 둘","ㅣ","阝",[["ㅑ","形","세로획 오른쪽에 볼록 둘"],
+["ㅂ","音","부"],
+["ㅇ","義","언덕"]],[["ㅂ","부","音"],
+["ㅇ","언","義"]],[]],
+["弋","ㅊ","形","戈에서 삐침을 뺀 꼴","ㅏ","弋",[["ㅇ","音","익"],
+["ㅈ","義","주살"],
+["ㅊ","形","戈에서 삐침을 뺀 꼴"]],[["ㅇ","익","音"],
+["ㅈ","주","義"]],[]],
+["戈","ㅊ","義","창","ㅏ","戈",[["ㄱ","音","과"],
+["ㅊ","義","창"]],[["ㄱ","과","音"],
+["ㅊ","창","義"]],[]],
+["止","ㅗ","形","꼭지 선 바닥","ㅡ","止",[["ㅈ","音","지"],
+["ㄱ","義","그칠"],
+["ㅗ","形","꼭지 선 바닥"]],[["ㅈ","지","音"],
+["ㄱ","그","義"]],[]],
+["夕","ㄱ","形","𠂊처럼 꺾인 꼴","ㅏ","夕",[["ㅈ","義","저녁"],
+["ㅅ","音","석"],
+["ㄱ","形","𠂊처럼 꺾인 꼴"]],[["ㅈ","저","義"],
+["ㅅ","석","音"]],[]],
+["犭","ㅕ","形","왼쪽 획 둘에 세로획","ㅓ","犭",[["ㄱ","義","개"],
+["ㅕ","形","왼쪽 획 둘에 세로획"]],[["ㄱ","개","義"]],[]],
+["牛","ㅇ","音","우","ㅣ","牛牜㐄⺧",[["ㅇ","音","우"],
+["ㅅ","義","소"]],[["ㅇ","우","音"],
+["ㅅ","소","義"]],[]],
+["羊","ㅇ","音","양","ㅣ","羊",[["ㅇ","音","양"]],[["ㅇ","양","音"]],[]],
+["豕","ㄷ","義","돼지","ㅏ","豕𧰨豖",[["ㄷ","義","돼지"],
+["ㅅ","音","시"]],[["ㄷ","돼","義"],
+["ㅅ","시","音"]],[]],
+["虍","ㅎ","音","호","ㅜ","虍",[["ㅎ","音","호"],
+["ㅂ","義","범"]],[["ㅎ","호","音"],
+["ㅂ","범","義"]],[]],
+["馬","ㅌ","形","윗부분이 ㅌ 꼴","ㅏ","馬",[["ㅁ","義","말"],
+["ㅌ","形","윗부분이 ㅌ 꼴"]],[["ㅁ","말","義"]],
+["ㅁ"]],
+["隹","ㅊ","音","추","ㅡ","隹",[["ㅊ","音","추"],
+["ㅅ","義","새"]],[["ㅊ","추","音"],
+["ㅅ","새","義"]],[]],
+["鳥","ㅈ","音","조","ㅏ","鳥",[["ㅈ","音","조"],
+["ㅅ","義","새"]],[["ㅈ","조","音"],
+["ㅅ","새","義"]],[]],
+["魚","ㅇ","音","어","ㅏ","魚",[["ㅇ","音","어"],
+["ㅁ","義","물고기"]],[["ㅇ","어","音"],
+["ㅁ","물","義"]],[]],
+["癶","ㅍ","音","필","ㅏ","癶",[["ㅂ","音","발"],
+["ㅍ","音","필"]],[["ㅂ","발","音"],
+["ㅍ","필","音"]],[]],
+["虫","ㅊ","音","충","ㅏ","虫",[["ㅊ","音","충"],
+["ㅂ","義","벌레"]],[["ㅊ","충","音"],
+["ㅂ","벌","義"]],[]],
+["竹","ㅆ","形","나란히 둘, 笑는 쑻","ㅣ","竹",[["ㅆ","形","나란히 둘, 笑는 쑻"],
+["ㄷ","義","대"],
+["ㅈ","音","죽"],
+["ㅉ","形","⺮는 𠂉(ㅈ)가 둘"]],[["ㄷ","대","義"],
+["ㅈ","죽","音"]],
+["ㅉ"]],
+["耳","ㄱ","義","귀","ㅡ","耳",[["ㅇ","音","이"],
+["ㄱ","義","귀"]],[["ㅇ","이","音"],
+["ㄱ","귀","義"]],[]],
+["食","ㅂ","義","밥","ㅏ","食飠𩙿",[["ㅅ","音","식"],
+["ㅂ","義","밥"]],[["ㅅ","식","音"],
+["ㅂ","밥","義"]],[]],
+["金","ㄱ","音","금","ㅡ","金釒",[["ㄱ","音","금"],
+["ㅅ","義","쇠"]],[["ㄱ","금","音"],
+["ㅅ","쇠","義"]],[]],
+["車","ㅊ","音","차","ㅣ","車",[["ㅊ","音","차"],
+["ㅅ","義","수레"]],[["ㅊ","차","音"],
+["ㅅ","수","義"]],[]],
+["門","ㅃ","形","문짝 ㅂ이 나란히 둘","ㅣ","門",[["ㅃ","形","문짝 ㅂ이 나란히 둘"],
+["ㅁ","音","문"]],[["ㅁ","문","音"]],[]],
+["雨","ㅂ","義","비","ㅏ","雨",[["ㅂ","義","비"],
+["ㅇ","音","우"]],[["ㅂ","비","義"],
+["ㅇ","우","音"]],[]],
+["酉","ㄷ","義","닭","ㅡ","酉",[["ㅇ","音","유"],
+["ㄷ","義","닭"],
+["ㅅ","義","술"]],[["ㅇ","유","音"],
+["ㄷ","닭","義"],
+["ㅅ","술","義"]],[]],
+["臣","ㅌ","形","속이 막힌 ㅌ","ㅜ","臣",[["ㅅ","音","신"],
+["ㅌ","形","속이 막힌 ㅌ"]],[["ㅅ","신","音"]],[]],
+["舟","ㅃ","形","ㅃ을 세워 놓은 꼴","ㅡ","舟",[["ㅂ","義","배"],
+["ㅈ","音","주"],
+["ㅃ","形","ㅃ을 세워 놓은 꼴"]],[["ㅂ","배","義"],
+["ㅈ","주","音"]],[]],
+["母","ㅇ","義","어미","ㅡ","母毋毌",[["ㅁ","音","모"],
+["ㅇ","義","어미"]],[["ㅁ","모","音"],
+["ㅇ","어","義"]],[]],
+["艮","ㄱ","音","간","ㅏ","艮",[["ㄱ","音","간"]],[["ㄱ","간","音"]],[]],
+["斤","ㄷ","義","도끼","ㅣ","斤",[["ㄷ","義","도끼"],
+["ㄱ","音","근"]],[["ㄷ","도","義"],
+["ㄱ","근","音"]],[]],
+["臼","ㄱ","音","구","ㅡ","臼𦥑",[["ㅈ","義","절구"],
+["ㄱ","音","구"]],[["ㅈ","절","義"],
+["ㄱ","구","音"]],[]],
+["非","ㅂ","音","비","ㅡ","非飛",[["ㅂ","音","비"],
+["ㅇ","義","아닐"]],[["ㅂ","비","音"],
+["ㅇ","아","義"]],[]],
+["長","ㄱ","義","긴","ㅏ","長镸",[["ㄱ","義","긴"],
+["ㅈ","音","장"]],[["ㄱ","긴","義"],
+["ㅈ","장","音"]],[]],
+["皮","ㄱ","義","가죽","ㅏ","皮",[["ㅍ","音","피"],
+["ㄱ","義","가죽"]],[["ㅍ","피","音"],
+["ㄱ","가","義"]],[]],
+["九","ㅇ","義","아홉","ㅜ","九",[["ㄱ","音","구"],
+["ㅇ","義","아홉"]],[["ㄱ","구","音"],
+["ㅇ","아","義"]],[]],
+["爿","ㅖ","形","ㅕ에 세로획 하나 더","ㅣ","爿丬",[["ㅕ","形","片을 뒤집은 꼴이라 ㅑ를 뒤집은 ㅕ"],
+["ㅈ","音","장"],
+["ㅖ","形","ㅕ에 세로획 하나 더"]],[["ㅈ","장","音"]],
+["ㅕ"]],
+["片","ㅑ","形","세로획 오른쪽에 획 둘","ㅜ","片",[["ㅑ","形","세로획 오른쪽에 획 둘"]],[],[]],
+["七","ㄴ","形","ㄴ에 가로획","ㅜ","七",[["ㄴ","形","ㄴ에 가로획"],
+["ㅊ","音","칠"]],[["ㅊ","칠","音"]],[]],
+["匹","ㄷ","形","ㄷ 안에 두 다리","ㅜ","匹",[["ㄷ","形","ㄷ 안에 두 다리"]],[],[]],
+["回","ㅇ","形","빙 두른 꼴","ㅡ","回",[["ㅇ","形","빙 두른 꼴"]],[],[]],
+["不","ㅈ","形","ㅈ에 기둥","ㅏ","不",[["ㅈ","形","ㅈ에 기둥"],
+["ㅂ","音","불"]],[["ㅂ","불","音"]],[]],
+["才","ㅓ","形","세로획 왼쪽에 획","ㅓ","才",[["ㅓ","形","세로획 왼쪽에 획"],
+["ㅈ","音","재"]],[["ㅈ","재","音"]],
+["ㅕ"]],
+["上","ㅗ","形","ㅗ에 획 하나","ㅡ","上",[["ㅗ","形","ㅗ에 획 하나"]],[],[]],
+["下","ㅜ","形","ㅜ에 점 하나","ㅏ","下",[["ㅜ","形","ㅜ에 점 하나"]],[],[]],
+["六","ㅠ","形","꼭지 달린 ㅠ","ㅏ","六",[["ㅠ","形","꼭지 달린 ㅠ"]],[],[]],
+["中","ㅣ","形","꿰뚫은 세로획","ㅣ","中",[["ㅣ","形","꿰뚫은 세로획"],
+["ㅈ","音","중"]],[["ㅈ","중","音"]],[]],
+["羽","ㄲ","形","ㄱ이 나란히 둘","ㅏ","羽",[["ㄲ","形","ㄱ이 나란히 둘"]],[],[]],
+["比","ㄸ","形","匕가 나란히 둘","ㅜ","比",[["ㄸ","形","匕가 나란히 둘"]],[],[]],
+["林","ㅉ","形","기둥 달린 ㅈ이 나란히 둘","ㅏ","林𣏟",[["ㅉ","形","기둥 달린 ㅈ이 나란히 둘"]],[],[]],
+["从","ㅆ","形","人이 나란히 둘","ㅏ","从",[["ㅆ","形","人이 나란히 둘"]],[],[]],
+["巨","ㅌ","形","ㅌ 그대로","ㅡ","巨",[["ㅌ","形","ㅌ 그대로"],
+["ㄱ","音","거"]],[["ㄱ","거","音"]],[]],
+["昌","ㅃ","形","日(ㅂ)이 둘","ㅡ","昌",[["ㅃ","形","日(ㅂ)이 둘"]],[],[]],
+["多","ㄲ","形","夕(ㄱ)이 둘","ㅏ","多",[["ㅉ","形","夕(ㅈ)이 둘"],
+["ㄲ","形","夕(ㄱ)이 둘"]],[],
+["ㅉ"]],
+["𢆶","ㅆ","形","幺(ㅅ)가 둘","ㅏ","幺幺",[["ㅆ","形","幺(ㅅ)가 둘"]],[],[]]];
+const gl=r=>{const a=[...r[5]],b=a.filter(c=>c.length===1);return b.length?b:a};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* 약자: 모양만 보는 한두 타. 자근 배치와 별개이고 원래 코드보다 먼저 나온다 */
+const SHORT=[["ㄱ",["力"]],["ㄴ",["七"]],["ㄷ",["匹"]],["ㄹ",["己"]],["ㅁ",["口"]],["ㅂ",["日"]],["ㅅ",["人"]],["ㅇ",["回"]],["ㅈ",["不"]],["ㅊ",["大"]],["ㅌ",["巨"]],["ㅍ",["立"]],["ㅎ",["言"]],["ㅏ",["卜"]],["ㅑ",["上"]],["ㅓ",["才"]],["ㅕ",["手"]],["ㅗ",["土"]],["ㅛ",["山"]],["ㅜ",["下"]],["ㅠ",["六"]],["ㅡ",["一"]],["ㅣ",["中"]],["ㅐ",["月"]],["ㅔ",["川"]],["ㄲ",["刀"]],["ㄸ",["比"]],["ㅃ",["門"]],["ㅆ",["竹"]],["ㅉ",["林"]],["ㅒ",["片"]],["ㅖ",["州"]],["ㅋ",["快"]],["ㅡㅡ",["二"]],["ㅡㅣ",["十"]],["ㅡㅗ",["工"]],["ㅜㅡ",["干"]],["ㅡㅠ",["元"]],["ㅡㅊ",["天"]],["ㅡㅂ",["日"]],["ㅂㅡ",["曰"]],["ㅡㅌㅣ",["百"]],["ㅅㅏ",["八"]],["ㅅㅡㅣㄱ",["兮"]],["ㅓㄱㅅ",["勾"]],["ㄴㄴㄴ",["此"]],["ㄴㄷㄷ",["此"]],["ㅓㅗ",["千"]],["ㅓㅂ",["白"]],["ㅕㄴ",["北"]],["ㅕㅑ",["非"]],["ㅛㅛ",["出"]],["ㅛㅠ",["共"]],["ㅗㅁ",["古"]],["ㅜㅁ",["可"]],["ㅁㅁ",["呂"]],["ㅁㅠ",["兄"]],["ㅂㅐ",["明"]],["ㅂㅂ",["昌"]],["ㅂㅠ",["見"]],["ㅂㅜ",["早"]],["ㅐㅐ",["朋"]],["ㅅㅌ",["全"]],["ㅅㅍ",["位"]],["ㅅㅠ",["介"]],["ㅅㅗ",["公"]],["ㅅㄴ",["化"]],["ㅍㅂ",["音"]],["ㅍㅍ",["竝","並"]],["ㅎㄹ",["記"]],["ㅈㅁ",["否"]],["ㄱㅁ",["加"]],["ㄲㅁ",["召"]],["ㅁㅅ",["囚"]],["ㅁㅊ",["因"]],["ㅁㅌ",["国"]],["ㅆㅜㅊ",["笑"],1],["ㅅㅜㅍ",["金"],1],["ㅌㅡㄴㅈ",["長"],1],["ㅎㅡㅂ",["音"],1],["ㅌㅣ",["日"],1],["ㅌㅣㄴ",["目"],1],["ㅉㅜ",["卒"],1],["ㄹㅜㅣ",["引"],1],["ㄱㅜㄱ",["弓"],1],["ㅅㅗㅁ",["告"],1],["ㅁㅛ",["豆"],1],["ㄲㅡㅁ",["召"],1],["ㅍㅛ",["丑"],1],["ㅁㅜㄱ",["号"],1],["ㅍㅜ",["辛"],1],["ㅎㅛㅁ",["喜"],1],["ㅋㅜ",["斗"],1],["ㄹㅠ",["完"],1],["ㅊㅔ",["初"],1],["ㅎㅣ",["可"],1],["ㅁㅗㅁ",["呂"],1],["ㅃㅗㅅ",["哭"],1],["ㅁㅗㅏ",["叫"],1],["ㄸㅗ",["又"],2],["ㅁㅏㄷㅣ",["寸"],2],["ㅈㅓㄴㅕㄱ",["夕"],2],["ㅇㅣㅁㅣ",["已"],2],["ㅂㅐㅁ",["巳"],2],["ㅅㅜㄱㅓㄴ",["巾"],2],["ㅇㅣㅁㄱㅡㅁ",["王"],2],["ㄱㅐ",["犬"],2],["ㅅㅗㄴㅌㅗㅂ",["爪"],2],["ㄲㅡㅌ",["末"],2],["ㄷㅗㄹ",["石"],2],["ㅂㅗㅇㅣㄹ",["示"],2],["ㄱㅏㅈㅜㄱ",["皮"],2],["ㅅㅓㅁㄱㅣㄹ",["仕"],2],["ㅈㅗㅇ",["奴"],2],["ㄱㅡㄹㅡㅅ",["皿"],2],["ㅇㅗㅅ",["衣"],2],["ㄱㅜㅂㅇㅡㄹ",["曲"],2],["ㅈㅓㄴㅎㅏㄹ",["伝"],2],["ㄱㅣㅅ",["羽"],2],["ㅊㅣㄹ",["伐"],2],["ㅅㅣㄹ",["糸"],2],["ㅁㅗㄱㅅㅜㅁ",["寿"],2],["ㅈㅏㄴ",["杯"],2],["ㄸㅏㄹㅏㄱㅏㄹ",["沿"],2],["ㅊㅓㅂ",["妾"],2],["ㅂㅏㅂ",["食"],2],["ㅇㅕㅁㅂㅜㄹ",["唄"],2],["ㅁㅜㄹㄱㅗㄱㅣ",["魚"],2],["ㅅㅐ",["鳥"],2],["ㅂㅗㄱ",["祥"],2],["ㅎㅡㄴㅈㅓㄱ",["痕"],2],["ㄱㅜㅅㅡㄹ",["璧"],2]];
+const SM=new Map(SHORT),HS=new Map();for(const[k,l]of SHORT)for(const c of l)HS.set(c,[...(HS.get(c)||[]),k]);
+const LAY=['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'],QW=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+const P={};LAY.forEach((r,i)=>[...r].forEach((c,j)=>P['Key'+QW[i][j]]=c));
+const TW={ㄱ:'ㄲ',ㄷ:'ㄸ',ㅂ:'ㅃ',ㅅ:'ㅆ',ㅈ:'ㅉ',ㅐ:'ㅒ',ㅔ:'ㅖ'},KEYS='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅒㅔㅖ',KIND={形:'모양',義:'뜻',音:'음'};
+/* 두벌식 조합과 분해 */
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const V2={ㅗㅏ:'ㅘ',ㅗㅐ:'ㅙ',ㅗㅣ:'ㅚ',ㅜㅓ:'ㅝ',ㅜㅔ:'ㅞ',ㅜㅣ:'ㅟ',ㅡㅣ:'ㅢ'},J2={ㄱㅅ:'ㄳ',ㄴㅈ:'ㄵ',ㄴㅎ:'ㄶ',ㄹㄱ:'ㄺ',ㄹㅁ:'ㄻ',ㄹㅂ:'ㄼ',ㄹㅅ:'ㄽ',ㄹㅌ:'ㄾ',ㄹㅍ:'ㄿ',ㄹㅎ:'ㅀ',ㅂㅅ:'ㅄ'};
+const BR={};for(const o of[V2,J2])for(const k in o)BR[o[k]]=k;
+const isV=c=>JUNG.includes(c);
+function compose(js){let o='',a=[...js],i=0;while(i<a.length){if(isV(a[i])){const t=V2[a[i]+(a[i+1]||'')];o+=t||a[i];i+=t?2:1;continue}
+ if(!isV(a[i+1]||'')){o+=a[i++];continue}
+ const c=CHO.indexOf(a[i]);let v=a[i+1];i+=2;const t=V2[v+(a[i]||'')];if(t){v=t;i++}
+ let j='';if(a[i]&&!isV(a[i])&&!isV(a[i+1]||'')&&JONG.includes(a[i])){j=a[i++];const d=J2[j+(a[i]||'')];if(d&&!isV(a[i+1]||'')){j=d;i++}}
+ o+=String.fromCharCode(0xac00+(c*21+JUNG.indexOf(v))*28+JONG.indexOf(j))}return o}
+function split(s){let o='';for(const ch of s.normalize('NFC')){const n=ch.charCodeAt(0)-0xac00;const p=n>=0&&n<11172?[CHO[n/588|0],JUNG[(n%588)/28|0],JONG[n%28]]:[ch];for(const x of p)for(const y of BR[x]||x)if(KEYS.includes(y))o+=y}return o}
+/* 상태 */
+const base=ROOTS.map(r=>r[1]),asg=base;let mode='k',H=[],CM=[],PRE=new Set(),uses=[],CK=null,CJ=null,jamo='',shift=false;
+const RI=n=>ROOTS.findIndex(r=>r[0]===n);
+const LS='meu-learn-1';let SV={mode:'k',done:{k:{},j:{}},st:{}};
+try{const s=JSON.parse(localStorage[LS]||'null');if(s&&s.done)SV=s;mode=SV.mode||'k'}catch{}
+const save=()=>{try{localStorage[LS]=JSON.stringify(SV)}catch{}};
+
+/* 자근 하나를 칠 수 있는 자모열: 정한 자모, 그 뒤에 끝 획, 뜻·음으로 정한 자근은 그 음절의 모음 */
+const vow=s=>split(JUNG[((s.charCodeAt(0)-0xac00)%588)/28|0]);
+function formsT(i,a=asg){const k=a[i],r=ROOTS[i],l=r[4],o=[[k,'']];if(k!==l)o.push([k+l,'끝 획']);for(const[kk,s,b]of r[7])if(kk===k)o.push([k+vow(s),(KIND[b]||b)+' '+s+'의 모음']);const z=new Set();return o.filter(([f])=>!z.has(f)&&z.add(f))}
+const formsOf=(i,a=asg)=>formsT(i,a).map(x=>x[0]);
+function codesFor(s,FM){let o=[''];for(const i of s){const n=[];for(const p of o)for(const f of FM[i])n.push(p+f);o=n.slice(0,256)}return[...new Set(o)]}
+/* 글자 하나만 다른 분해로 쳐도 뒤쪽에 나오게: 入은 人처럼 보이니 ㅅ */
+const CFB={'入':['人']};
+const fullOf=s=>s.map(i=>asg[i]).join('');
+const seqK=h=>h[2]||h[3],seqJ=h=>h[3]||h[2],main=h=>mode==='k'?seqK(h):seqJ(h);
+/* 한 목록 안에서: 약자는 그 코드에서 맨 앞, 그다음 코드가 똑같은 글자, 그다음 그 코드로 시작하는 글자. 같은 칸에서는 약자 없는 글자, 자주 쓰는 글자 순 */
+function count(a,bit,f){const FM=ROOTS.map((_,i)=>formsOf(i,a)),r=bit===1?5:6,L=H.filter(h=>h[1]&bit),inl=new Set(L.map(h=>h[0])),AX=new Map();
+ for(const[k,l]of SHORT){const c=l.find(c=>inl.has(c));if(c)AX.set(k,c)}
+ const HA=new Set(AX.values()),better=(x,y)=>(HA.has(x[0])-HA.has(y[0]))||x[r]-y[r],codes=new Map(),ex=new Map(),be=new Map();
+ for(const h of L)codes.set(h[0],codesFor(f(h),FM));for(const[k,c]of AX)codes.get(c).push(k);
+ for(const h of L)for(const c of codes.get(h[0])){if(AX.get(c)===h[0])continue;const e=ex.get(c);if(!e||better(h,e)<0)ex.set(c,h);for(let j=1;j<=c.length;j++){const p=c.slice(0,j),q=be.get(p);if(!q||better(h,q)<0)be.set(p,h)}}
+ const first=p=>AX.get(p)||(ex.get(p)||be.get(p)||[])[0],ks=new Map();let hit=0,sum=0;
+ for(const h of L){let b=null;for(const c of codes.get(h[0])){const m=b?Math.min(b.length-1,c.length):c.length;for(let j=1;j<=m;j++)if(first(c.slice(0,j))===h[0]){b=c.slice(0,j);break}}ks.set(h[0],b);if(b){hit++;sum+=b.length}}
+ return{n:L.length,hit,avg:hit?sum/hit:0,ks,codes,first,HA}}
+const cur=()=>mode==='k'?CK:CJ;
+function bestOf(h){const C=h[1]&(mode==='k'?1:2)?cur():(mode==='k'?CJ:CK);return C.ks.get(h[0])}
+function index(){CK=count(asg,1,seqK);CJ=count(asg,2,seqJ);const FM=ROOTS.map((_,i)=>formsOf(i)),ob=h=>mode==='k'?seqJ(h):seqK(h),FB=ROOTS.map((r,i)=>r[8].length?[...FM[i],...r[8].flatMap(k=>k!==r[4]?[k,k+r[4]]:[k])]:FM[i]);
+ CM=H.map(h=>{const s=main(h),m=codesFor(s,FM),z=new Set(m),a=codesFor(ob(h),FM).filter(c=>!z.has(c));const f=s.some(i=>ROOTS[i][8].length)?codesFor(s,FB).filter(c=>!z.has(c)):[];if(CFB[h[0]])f.push(...codesFor(CFB[h[0]].map(RI),FB).filter(c=>!z.has(c)));const al=h[8]&&(mode==='k'?h[8][0]||h[8][1]:h[8][1]||h[8][0]);if(al)f.push(...codesFor(al,FB).filter(c=>!z.has(c)));return[h,m,a,f]});
+ PRE=new Set();for(const[,m,o,f]of CM)for(const c of[...m,...o,...f])for(let i=1;i<=c.length;i++)PRE.add(c.slice(0,i));for(const[k]of SHORT)for(let i=1;i<=k.length;i++)PRE.add(k.slice(0,i));
+ uses=ROOTS.map(()=>0);for(const h of H)for(const i of main(h))uses[i]++}
+const byKey=k=>ROOTS.map((_,i)=>i).filter(i=>asg[i]===k).sort((x,y)=>uses[y]-uses[x]);
+const getH=c=>H.find(h=>h[0]===c),byRank=(x,y)=>{const r=mode==='k'?5:6;return x[r]-y[r]};
+function cands(){if(!jamo)return[];const b=mode==='k'?1:2,r=mode==='k'?5:6,HA=cur().HA,a1=(SM.get(jamo)||[]).map(getH).find(h=>h&&h[1]&b),sh=a1?[a1]:[],z=new Set(sh),o=[];
+ for(const[h,m,a,fb]of CM){if(z.has(h))continue;let t=9,nx='';const see=(l,e,x)=>{for(const c of l){if(c===jamo){if(e<t){t=e;nx=''}}else if(c.startsWith(jamo)&&x<t){t=x;nx=c}else if(c.startsWith(jamo)&&x===t&&c.length<nx.length)nx=c}};
+  see(m,0,1);see(a,2,3);see(fb,6,7);for(const k of HS.get(h[0])||[])if(k===jamo&&t>0){t=0;nx=''}else if(k.length>jamo.length&&k.startsWith(jamo)&&4<t){t=4;nx=k}
+  if(t<9)o.push([h,nx,(h[1]&b?0:10)+t])}
+ o.sort((x,y)=>x[2]-y[2]||HA.has(x[0][0])-HA.has(y[0][0])||x[0][r]-y[0][r]);
+ /* 잘못 친 자모로 코드가 딱 맞는 글자는 맞게 친 코드가 똑같은 글자들 다음에 둔다. 첫 후보는 바뀌지 않는다 */
+ const fx=o.filter(x=>x[2]===6||x[2]===16),l=[...sh.map(h=>[h,'',-1]),...o.filter(x=>x[2]!==6&&x[2]!==16)];let k=0;while(k<l.length&&(l[k][2]===-1||l[k][2]===0))k++;l.splice(Math.max(k,1),0,...fx);return l.slice(0,31)}
+function parse(b,s){const go=(p,k)=>{if(p===b.length)return[];if(k===s.length)return null;const fs=formsT(s[k]).sort((x,y)=>y[0].length-x[0].length);for(const[f,t]of fs){if(b.startsWith(f,p)){const r=go(p+f.length,k+1);if(r)return[[k,f,t],...r]}}for(const[f,t]of fs)if(f.startsWith(b.slice(p)))return[[k,b.slice(p),t]];return null};return go(0,0)}
+function why(h){const b=bestOf(h),s=main(h),C=h[1]&(mode==='k'?1:2)?cur():(mode==='k'?CJ:CK),pr=b?parse(b,s):null,nm=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'],n=x=>nm[x]||x;
+ const reason=i=>{const r=ROOTS[i],c=r[6].find(x=>x[0]===asg[i]);return c?`${KIND[c[1]]}: ${E(c[2])}`:'직접 옮김'};
+ const row=(i,f,t)=>`<li><span class="han">${E(gl(ROOTS[i])[0])}</span> ${asg[i]} <span>${reason(i)}</span>${f!==asg[i]?` → <b>${E(compose(f))}</b>${t?` <span>(${E(t)} 붙임)</span>`:''}`:''}</li>`;
+ const all=()=>`<ol>${s.map(i=>row(i,asg[i],'')).join('')}</ol>`;
+ if(!b){const c=C.codes.get(h[0])[0];return`<p>보이는 대로 다 치면 ${E(compose(c))}입니다. 그 코드의 첫 후보가 <span class="han">${E(C.first(c))}</span>라서 숫자로 고릅니다.</p>${all()}`}
+ if(!pr){const w=compose(b),c=w.charCodeAt(w.length-1)-0xac00,j=c>=0&&c<11172&&c%28?'은':'는';return`<p><b>${E(w)}</b>${j} 약자라서 ${n(b.length)} 타에서 바로 나옵니다. 원래대로 치면 ${E(compose(fullOf(s)))}입니다.</p>${all()}`}
+ const rest=s.slice(pr.length);
+ return`<p><b>${E(compose(b))}</b>, ${n(b.length)} 타에서 첫 후보가 됩니다.</p><ol>${pr.map(([k,f,t])=>row(s[k],f,t)).join('')}</ol>${rest.length?`<p>나머지 <span class="han">${E(rest.map(i=>gl(ROOTS[i])[0]).join(' '))}</span>는 안 쳐도 됩니다.</p>`:''}`}
+
+/* 단계 */
+let LES=[],view={t:'home'},S=null;
+const NM=['영','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'],num=x=>NM[x]||x;
+const inList=h=>!!(h[1]&(mode==='k'?1:2)),rk=h=>mode==='k'?h[5]:h[6];
+const SHT={1:'한 타 약자',2:'그림 약자',3:'인터넷에서 쓰는 약자',4:'훈으로 치는 약자'};
+const shCat=([k,,m])=>m===1?3:m===2?4:k.length===1?1:2;
+function build(){const L=H.filter(inList),use=ROOTS.map(()=>0);for(const h of L)for(const i of new Set(main(h)))use[i]++;
+ const f=['一','丨','丿','丶','口','人'].map(RI),rest=ROOTS.map((_,i)=>i).filter(i=>!f.includes(i)&&use[i]>0).sort((a,b)=>use[b]-use[a]);
+ LES=[{id:'r1',roots:f}];for(let i=0;i<rest.length;i+=6)LES.push({id:'r'+(LES.length+1),roots:rest.slice(i,i+6)});
+ for(const c of[1,2,3,4])LES.push({id:'s'+c,cat:c});
+ LES.forEach((l,i)=>{l.n=i;if(l.roots){l.upto=new Set(LES.slice(0,i+1).flatMap(x=>x.roots||[]));const own=new Set(l.roots);
+  l.chars=L.filter(h=>main(h).every(j=>l.upto.has(j))&&main(h).some(j=>own.has(j))).sort((a,b)=>rk(a)-rk(b))}
+  else l.items=SHORT.filter(s=>shCat(s)===l.cat).map(([k,cs])=>[k,cs.map(getH).filter(h=>h&&inList(h))[0]]).filter(x=>x[1])});}
+const lname=l=>l.roots?`${l.n+1}단계`:SHT[l.cat];
+const done=()=>SV.done[mode]||(SV.done[mode]={});
+const gs=r=>gl(r).filter(c=>!/[\u31C0-\u31EF]/.test(c)),glyph=i=>gs(ROOTS[i])[0];
+/* 화면 */
+function show(v){view=v;render();window.scrollTo(0,0)}
+function render(){document.body.dataset.m=mode;$('mk').setAttribute('aria-pressed',mode==='k');$('mj').setAttribute('aria-pressed',mode==='j');
+ const d=done(),rl=LES.filter(l=>l.roots),ok=rl.filter(l=>d[l.id]>=80).length,known=new Set(rl.filter(l=>d[l.id]>=80).flatMap(l=>l.roots));
+ $('prog').textContent=`자근 단계 ${rl.length}개 중 ${ok}개를 마쳤습니다. 익힌 자근 ${known.size}개 / ${ROOTS.length}개.`;
+ const V=$('view');
+ if(view.t==='home'){V.innerHTML=`<details${Object.keys(d).length?'':' open'}><summary><b>규칙 다섯 줄</b></summary><ol class="ru"><li>한자를 보이는 순서대로 부품(자근)으로 나눕니다. 왼쪽에서 오른쪽, 위에서 아래, 바깥에서 안입니다.</li><li>자근마다 자모가 하나 있습니다. 모양이 먼저이고, 모양으로 어려우면 뜻이나 음입니다. 口는 ㅁ, 木은 ㄴ(나무), 心은 ㅅ(심)입니다.</li><li>같은 것이 둘이면 쌍자음, ㅑ ㅕ에 하나 더하면 ㅒ ㅖ입니다. 시프트로 칩니다.</li><li>자근 뒤에는 그 자근의 끝 획(가로 ㅡ, 세로 ㅣ, 삐침 ㅓ, 점 ㅏ, 꺾임 ㅜ)이나 음절 모음을 붙여도 됩니다. 女는 ㄴ, 느, 녀 다 됩니다.</li><li>다 칠 필요는 없습니다. 원하는 글자가 첫 후보에 오면 스페이스로 넣습니다. 끝까지 쳐도 안 갈리는 글자는 약자로 칩니다.</li></ol></details><h2>단계</h2><p>자근을 쓰임이 많은 것부터 여섯 개씩 배웁니다. 맞힌 비율이 80%를 넘으면 그 단계를 마친 것으로 칩니다. 순서대로 하지 않아도 됩니다.</p><ol class="les">${LES.map(l=>{const s=d[l.id];return`<li><button data-les="${l.n}"><b>${lname(l)}</b><span class="han">${l.roots?E(l.roots.map(glyph).join(' ')):E(l.items.slice(0,8).map(x=>x[1][0]).join(''))}</span><small>${s==null?'아직 안 함':s>=80?`마침 · ${s}%`:`${s}%`}</small></button></li>`}).join('')}</ol>
+  <h2>코드 보고 한자 맞히기</h2><p>거꾸로입니다. 보이는 대로 다 친 코드를 보여 주면 어느 한자인지 맞힙니다. 마친 단계의 글자가 스무 자를 넘으면 그 글자들에서, 아니면 자주 쓰는 300자에서 냅니다.</p><div class="row"><button data-go="xm">고르기 (넷 중 하나)</button><button data-go="xf">쓰기 (음이나 훈음)</button></div><h2>그 밖의 연습</h2><div class="row"><button data-go="rev">틀린 것 다시 (${weak().length})</button><button data-go="top">자주 쓰는 글자 300자</button></div>`;return}
+ if(view.t==='les'){const l=LES[view.n];V.innerHTML=`<p><button data-go="home">← 단계 목록</button></p><h2>${lname(l)}</h2>`+(l.roots?rootTable(l):shortTable(l))+`<div class="row">${l.roots?`<button data-q="r">자근 맞히기 (${l.roots.length})</button><button data-q="c" ${l.chars.length?'':'disabled'}>글자 치기 (${Math.min(12,l.chars.length)})</button>`:`<button data-q="s">약자 맞히기 (${Math.min(15,l.items.length)})</button>`}</div>`+(l.roots&&l.chars.length?`<p class="soft">이 단계까지 배운 자근만으로 칠 수 있는 글자 ${l.chars.length}자 중 자주 쓰는 것부터 냅니다: <span class="han">${E(l.chars.slice(0,30).map(h=>h[0]).join(''))}</span></p>`:'');return}
+ if(view.t==='end'){const s=view.s,p=Math.round(s.ok/s.total*100);V.innerHTML=`<h2>끝났습니다</h2><p class="big">${s.total}문제 중 처음에 맞힌 것 ${s.ok}개, ${p}%입니다.${s.les!=null&&p>=80?' 이 단계를 마쳤습니다.':''}</p>${s.miss.length?`<p>틀린 것: <span class="han">${E(s.miss.join(' '))}</span></p>`:''}<div class="row">${s.les!=null?`<button data-les="${s.les}">단계로 돌아가기</button>`:''}${s.les!=null&&LES[s.les+1]?`<button data-les="${s.les+1}">다음 단계</button>`:''}<button data-go="home">단계 목록</button></div>`;return}
+ if(view.t==='q')drawQ()}
+function rootTable(l){return`<div class="rt">${l.roots.map(i=>{const r=ROOTS[i],c=r[6].find(x=>x[0]===asg[i]),f=formsT(i).slice(1),ex=H.filter(h=>inList(h)&&main(h).includes(i)).sort((a,b)=>rk(a)-rk(b)).slice(0,6);
+ return`<div class="rr"><span class="g han">${E(gs(r).slice(0,4).join(' '))}</span><b class="k">${asg[i]}</b><div><div>${c?KIND[c[1]]+': '+E(c[2]):''}</div>${f.length?`<div class="soft">붙여도 됨: ${f.map(([x,t])=>E(compose(x))+' ('+E(t)+')').join(', ')}</div>`:''}${r[8].length?`<div class="soft">잘못 쳐도 뒤쪽에 나옴: ${E(r[8].join(' '))}</div>`:''}<div class="soft">예: <span class="han">${E(ex.map(h=>h[0]).join(' '))}</span></div></div></div>`}).join('')}</div>`}
+function shortTable(l){return`<p>${l.cat===1?'자모 하나만 치고 바로 넣는 글자입니다.':l.cat===2?'모양을 그대로 이어 붙인 약자입니다.':l.cat===3?'야민정음으로 이미 쓰는 짝입니다.':'모양으로 끝까지 갈리지 않아서 훈(뜻) 낱말로 치는 글자입니다.'}</p><div class="sg">${l.items.map(([k,h])=>`<div><b>${E(compose(k))}</b><span class="han">${E(h[0])}</span></div>`).join('')}</div>`}
+/* 문제 */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(items,les){S={items,i:0,ok:0,total:items.length,miss:[],ans:null,les,tries:new Set()};jamo='';show({t:'q'})}
+function quiz(kind){const l=LES[view.n];let it;
+ if(kind==='r')it=shuffle(l.roots.map(i=>({t:'r',i})));
+ else if(kind==='c')it=shuffle(l.chars.slice(0,12).map(h=>({t:'c',h})));
+ else it=shuffle(l.items.map(([k,h])=>({t:'s',h,k}))).slice(0,15);
+ start(it,l.n)}
+const key=q=>q.t==='r'?'r:'+ROOTS[q.i][0]:q.t+':'+q.h[0];
+const eums=h=>h[4].split(',').map(x=>x.trim()).filter(Boolean);
+function weak(){return Object.entries(SV.st).filter(([k,[a,b]])=>b>a).map(([k])=>k)}
+function rev(){const it=[];for(const k of weak()){const[t,x]=[k[0],k.slice(2)];if(t==='r'){const i=RI(x);if(i>=0)it.push({t:'r',i})}else{const h=getH(x);if(h&&inList(h))it.push(t==='s'?{t:'s',h,k:(HS.get(x)||[])[0]}:{t:'c',h})}}
+ start(shuffle(it).slice(0,20),null)}
+function xpool(){const d=done(),L=[...new Set(LES.filter(l=>l.roots&&d[l.id]>=80).flatMap(l=>l.chars))];return L.length>=20?L:H.filter(inList).sort((a,b)=>rk(a)-rk(b)).slice(0,300)}
+const full=h=>fullOf(main(h));
+function xquiz(t){let P=xpool();if(t==='y'){const c=new Map();for(const h of H.filter(inList)){const f=full(h);c.set(f,(c.get(f)||0)+1)}const u=P.filter(h=>c.get(full(h))===1);if(u.length>=15)P=u}start(shuffle([...P]).slice(0,15).map(h=>{const q={t,h};if(t==='x'){const f=full(h),s0=main(h)[0],all=H.filter(x=>inList(x)&&x!==h&&full(x)!==f);
+ const near=shuffle(all.filter(x=>main(x)[0]===s0||full(x)[0]===f[0])).slice(0,8).sort((a,b)=>Math.abs(full(a).length-f.length)-Math.abs(full(b).length-f.length));
+ const pick=[...near.slice(0,3)];while(pick.length<3){const x=all[Math.random()*all.length|0];if(!pick.includes(x))pick.push(x)}q.ch=shuffle([h,...pick])}return q}),null)}
+function top(){const L=H.filter(inList).sort((a,b)=>rk(a)-rk(b)).slice(0,300);start(shuffle(L).slice(0,15).map(h=>({t:'c',h})),null)}
+function drawQ(){const q=S.items[S.i],V=$('view');let pr='';
+ if(q.t==='x'||q.t==='y'){const f=full(q.h);V.innerHTML=`<div class="qh"><span>${S.i+1} / ${S.items.length}</span><button data-go="quit">그만하기</button></div><div class="pr"><b class="code">${E(compose(f))}</b></div><p>${q.t==='x'?'어느 한자입니까?':'이 코드의 한자는? 음(예: 애)이나 훈음(예: 사랑 애), 한자로 쓰십시오.'} <button id="split">자근별로 나눠 보기</button></p><p id="sp" class="soft" hidden>${E(main(q.h).map(i=>asg[i]).join(' · '))}</p>`+(q.t==='x'?`<div class="ch">${q.ch.map((h,i)=>`<button data-ch="${i}"><b class="han">${E(h[0])}</b><small>${i+1}</small></button>`).join('')}</div>`:`<form id="fy" class="fy"><input id="ans" autocomplete="off" aria-label="답" placeholder="음, 훈음 또는 한자"><button>확인</button><button type="button" id="gv">모르겠음</button></form>`)+`<div id="fb" class="fb"></div>`;if(q.t==='y')$('ans').focus();return}
+ if(q.t==='r'){const r=ROOTS[q.i];pr=`<div class="pr"><b class="han">${E(gs(r)[0])}</b><span class="han soft">${E(gs(r).slice(1,4).join(' '))}</span></div><p>이 자근은 어느 자모입니까?</p>`}
+ else pr=`<div class="pr"><b class="han">${E(q.h[0])}</b><span>${E(q.h[4])}</span></div><p>${q.t==='s'?'약자로 쳐 보십시오.':'첫 후보로 나올 때까지 쳐 보십시오.'}</p>`;
+ V.innerHTML=`<div class="qh"><span>${S.i+1} / ${S.items.length}</span><button data-go="quit">그만하기</button></div>${pr}<div id="typed" class="typed">${jamo?E(compose(jamo)):'<span class="soft">자모를 치십시오</span>'}</div><div id="cand" class="cand"></div><div id="fb" class="fb"></div><input id="code" aria-label="폰 자판으로 치기" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기를 누르면 폰 자판으로도 칠 수 있습니다"><div id="kb"></div>`;
+ keyb();live()}
+function live(){const q=S.items[S.i];$('typed').innerHTML=jamo?E(compose(jamo)):'<span class="soft">자모를 치십시오</span>';
+ if(q.t!=='r'&&!S.ans){const l=jamo?cands().slice(0,6):[];$('cand').innerHTML=l.map(([h],i)=>`<span class="${i===0?'ex':''}"><b class="han">${E(h[0])}</b>${i+1}</span>`).join('')}else if(!S.ans)$('cand').innerHTML='';
+ const c=$('code');if(c&&document.activeElement!==c)c.value=''}
+function judge(give){const q=S.items[S.i];if(S.ans){next();return}if(!jamo&&!give)return;if(give)jamo='';let ok=false,msg='';
+ if(q.t==='r'){const i=q.i,k=asg[i],f=formsT(i),hit=f.find(x=>x[0]===jamo),r=ROOTS[i],c=r[6].find(x=>x[0]===k),fb=r[8].flatMap(x=>[x,x+r[4]]);
+  ok=!!hit;const why=`<span class="han">${E(gs(r)[0])}</span>는 <b>${k}</b>입니다. ${c?KIND[c[1]]+': '+E(c[2])+'.':''}${f.length>1?' '+f.slice(1).map(([x,t])=>E(compose(x))+'('+E(t)+')').join(', ')+'도 됩니다.':''}`;
+  msg=give?why:ok?(hit[1]?`맞았습니다. ${E(hit[1])}까지 붙여도 됩니다. `:'맞았습니다. ')+why:(fb.includes(jamo)?'그 자모로 치면 후보 뒤쪽에는 나오지만 정한 자리는 아닙니다. ':'틀렸습니다. ')+why}
+ else{const l=cands(),p=l.findIndex(([h])=>h===q.h),b=bestOf(q.h),isS=(HS.get(q.h[0])||[]).includes(jamo);
+  if(q.t==='s'){ok=p===0;msg=give?`약자는 <b>${E((HS.get(q.h[0])||[]).map(compose).join(', '))}</b>입니다.`:ok?(isS?'맞았습니다.':`첫 후보로 나오기는 합니다. 약자는 ${E((HS.get(q.h[0])||[]).map(compose).join(', '))}입니다.`):`틀렸습니다. 약자는 <b>${E((HS.get(q.h[0])||[]).map(compose).join(', '))}</b>입니다.`}
+  else{ok=p===0;msg=give?'':ok?`맞았습니다. ${num(jamo.length)} 타${b&&b.length<jamo.length?`. 가장 짧게는 ${E(compose(b))}, ${num(b.length)} 타면 됩니다`:''}.`:p>0?`${p+1}번째 후보입니다.`:'이 코드로는 나오지 않습니다.'}
+  msg+=`<div class="why">${why(q.h)}</div>`}
+ const k=key(q),st=SV.st[k]||[0,0];
+ if(!q.tried){q.tried=1;if(ok){S.ok++;st[0]++}else{st[1]++;S.miss.push(q.t==='r'?glyph(q.i):q.h[0]);S.items.splice(Math.min(S.i+3,S.items.length),0,q)}}
+ else if(ok)st[0]++;SV.st[k]=st;save();
+ S.ans={ok};$('fb').innerHTML=`<p class="${ok?'ok':'ng'}">${msg}</p><button id="nx">다음 (스페이스)</button>`;$('cand').innerHTML=''}
+function judgeX(n,txt){const q=S.items[S.i];if(S.ans){next();return}let ok;
+ if(q.t==='x')ok=q.ch[n]===q.h;else{const a=(txt||'').replace(/\s+/g,' ').trim(),f=full(q.h),same=H.filter(x=>inList(x)&&full(x)===f),m=x=>!!a&&(a===x[0]||eums(x).some(r=>{const e=r.split(' ').pop(),base=r.replace(/\(.*?\)/g,'').replace(/ /g,''),ys=e.replace(/[()]/g,' ').split(' ').filter(Boolean);return r===a||ys.includes(a)||base===a.replace(/ /g,'')}));ok=same.some(m);q.same=same.filter(x=>x!==q.h)}
+ const k=key(q),st=SV.st[k]||[0,0];if(!q.tried){q.tried=1;if(ok){S.ok++;st[0]++}else{st[1]++;S.miss.push(q.h[0]);S.items.splice(Math.min(S.i+3,S.items.length),0,q)}}else if(ok)st[0]++;SV.st[k]=st;save();S.ans={ok};
+ if(q.t==='x')document.querySelectorAll('.ch button').forEach((b,i)=>{b.disabled=true;if(q.ch[i]===q.h)b.classList.add('right');else if(i===n)b.classList.add('wrong')});else{$('ans').disabled=true}
+ $('fb').innerHTML=`<p class="${ok?'ok':'ng'}">${ok?'맞았습니다.':'틀렸습니다.'} <span class="han big">${E(q.h[0])}</span> ${E(q.h[4])}</p>${q.same&&q.same.length?`<p class="soft">코드가 똑같은 글자: <span class="han">${E(q.same.map(x=>x[0]).join(' '))}</span></p>`:''}<div class="why">${why(q.h)}</div><button id="nx">다음 (스페이스)</button>`;$('nx').focus()}
+function next(){S.i++;S.ans=null;jamo='';if(S.i>=S.items.length){const d=done(),p=Math.round(S.ok/S.total*100);if(S.les!=null){const id=LES[S.les].id;d[id]=Math.max(d[id]||0,p);save()}show({t:'end',s:S})}else drawQ()}
+function keyb(){if(!$('kb'))return;$('kb').innerHTML=LAY.map((r,i)=>'<div>'+[...r].map(k=>{if(shift)k=TW[k]||k;return`<button data-k="${k}">${k}</button>`}).join('')+(i===2?'<button class="del" id="del">지우기</button>':'')+'</div>').join('')+`<div><button id="sh" aria-pressed="${shift}">시프트</button><button id="gv">모르겠음</button><button class="wide" id="ok">확인 (스페이스)</button></div>`}
+function type(k){if(S.ans)return;if(jamo.length<16)jamo+=k;live()}
+/* 이벤트 */
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.les!=null)show({t:'les',n:+b.dataset.les});else if(b.dataset.go==='home'||b.dataset.go==='quit')show({t:'home'});else if(b.dataset.go==='rev')rev();else if(b.dataset.go==='xm')xquiz('x');else if(b.dataset.go==='xf')xquiz('y');else if(b.dataset.ch!=null)judgeX(+b.dataset.ch);else if(b.id==='split'){$('sp').hidden=!$('sp').hidden}else if(b.id==='nx'&&S.items[S.i]&&/[xy]/.test(S.items[S.i].t))next();else if(b.id==='gv'&&S.items[S.i]?.t==='y'&&!S.ans)judgeX(0,'');else if(b.dataset.go==='top')top();
+ else if(b.dataset.q)quiz(b.dataset.q);else if(b.dataset.k){type(b.dataset.k);if(shift){shift=false;keyb()}}else if(b.id==='sh'){shift=!shift;keyb()}else if(b.id==='del'){jamo=jamo.slice(0,-1);live()}else if(b.id==='ok'||b.id==='nx')judge();else if(b.id==='gv'&&!S.ans)judge(true)});
+$('view').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fy'){if(S.ans)next();else judgeX(0,$('ans').value)}});
+$('view').addEventListener('input',e=>{if(e.target.id!=='code'||S?.ans)return;const v=e.target.value;if(/\s/.test(v)){e.target.value='';judge();return}jamo=split(v).slice(0,16);live()});
+$('view').addEventListener('keydown',e=>{if(e.target.id==='code'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.value='';judge()}});
+addEventListener('keydown',e=>{if(view.t!=='q'||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const qq=S.items[S.i];if(qq&&/[xy]/.test(qq.t)){if(qq.t==='x'&&!S.ans&&/^[1-4]$/.test(e.key)){e.preventDefault();judgeX(e.key-1)}else if(S.ans&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();next()}return}
+ if(P[e.code]){e.preventDefault();type(e.shiftKey&&TW[P[e.code]]||P[e.code])}else if(e.code==='Backspace'){e.preventDefault();if(!S.ans){jamo=jamo.slice(0,-1);live()}}else if(e.code==='Space'||e.code==='Enter'){if(e.target.closest?.('button')&&e.code==='Enter')return;e.preventDefault();judge()}else if(e.code==='Escape'){jamo='';live()}});
+$('mk').onclick=()=>{mode='k';SV.mode=mode;save();index();build();show({t:'home'})};$('mj').onclick=()=>{mode='j';SV.mode=mode;save();index();build();show({t:'home'})};
+$('reset').onclick=()=>{if(view.t!=='home')return;$('rs').hidden=!$('rs').hidden};$('rsy').onclick=()=>{SV={mode,done:{k:{},j:{}},st:{}};save();$('rs').hidden=true;render()};
+(async()=>{try{const r=await fetch('../han.json');H=await r.json()}catch{$('view').innerHTML='<p>한자 자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주십시오.</p>';return}
+ index();build();show({t:'home'});window.__l={LES:()=>LES,S:()=>S,set:j=>{jamo=j;live()},judge,quiz,show,cands,bestOf,why}})();
+
+}
+</script>
+</body></html>
