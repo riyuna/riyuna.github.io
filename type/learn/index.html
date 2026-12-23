@@ -511,12 +511,14 @@ const NM=['영','한','두','세','네','다섯','여섯','일곱','여덟','아
 const inList=h=>!!(h[1]&(mode==='k'?1:2)),rk=h=>mode==='k'?h[5]:h[6];
 const SHT={1:'한 타 약자',2:'그림 약자',3:'인터넷에서 쓰는 약자',4:'훈으로 치는 약자'};
 const shCat=([k,,m])=>m===1?3:m===2?4:k.length===1?1:2;
+/* 약자 없이 규칙대로만 쳐서 첫 후보가 되는가. 약자로만 나오는 글자는 자근 단계에서 내지 않는다 */
+function nat(h){const C=h[1]&(mode==='k'?1:2)?cur():(mode==='k'?CJ:CK),FM=ROOTS.map((_,i)=>formsOf(i));for(const c of codesFor(main(h),FM))for(let j=1;j<=c.length;j++)if(C.first(c.slice(0,j))===h[0])return true;return false}
 function build(){const L=H.filter(inList),use=ROOTS.map(()=>0);for(const h of L)for(const i of new Set(main(h)))use[i]++;
  const f=['一','丨','丿','丶','口','人'].map(RI),rest=ROOTS.map((_,i)=>i).filter(i=>!f.includes(i)&&use[i]>0).sort((a,b)=>use[b]-use[a]);
  LES=[{id:'r1',roots:f}];for(let i=0;i<rest.length;i+=6)LES.push({id:'r'+(LES.length+1),roots:rest.slice(i,i+6)});
  for(const c of[1,2,3,4])LES.push({id:'s'+c,cat:c});
  LES.forEach((l,i)=>{l.n=i;if(l.roots){l.upto=new Set(LES.slice(0,i+1).flatMap(x=>x.roots||[]));const own=new Set(l.roots);
-  l.chars=L.filter(h=>main(h).every(j=>l.upto.has(j))&&main(h).some(j=>own.has(j))).sort((a,b)=>rk(a)-rk(b))}
+  l.chars=L.filter(h=>main(h).every(j=>l.upto.has(j))&&main(h).some(j=>own.has(j))&&nat(h)).sort((a,b)=>rk(a)-rk(b))}
   else l.items=SHORT.filter(s=>shCat(s)===l.cat).map(([k,cs])=>[k,cs.map(getH).filter(h=>h&&inList(h))[0]]).filter(x=>x[1])});}
 const lname=l=>l.roots?`${l.n+1}단계`:SHT[l.cat];
 const done=()=>SV.done[mode]||(SV.done[mode]={});
@@ -595,7 +597,7 @@ addEventListener('keydown',e=>{if(view.t!=='q'||e.ctrlKey||e.metaKey||e.altKey||
 $('mk').onclick=()=>{mode='k';SV.mode=mode;save();index();build();show({t:'home'})};$('mj').onclick=()=>{mode='j';SV.mode=mode;save();index();build();show({t:'home'})};
 $('reset').onclick=()=>{if(view.t!=='home')return;$('rs').hidden=!$('rs').hidden};$('rsy').onclick=()=>{SV={mode,done:{k:{},j:{}},st:{}};save();$('rs').hidden=true;render()};
 (async()=>{try{const r=await fetch('../han.json');H=await r.json()}catch{$('view').innerHTML='<p>한자 자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주십시오.</p>';return}
- index();build();show({t:'home'});window.__l={LES:()=>LES,S:()=>S,set:j=>{jamo=j;live()},judge,quiz,show,cands,bestOf,why}})();
+ index();build();show({t:'home'});window.__l={nat,LES:()=>LES,S:()=>S,set:j=>{jamo=j;live()},judge,quiz,show,cands,bestOf,why}})();
 
 }
 </script>
